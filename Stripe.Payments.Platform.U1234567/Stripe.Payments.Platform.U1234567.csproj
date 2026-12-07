@@ -28,6 +28,10 @@
 
         <!-- Event handling -->
         <PackageReference Include="Cortex.Mediator" Version="3.1.2" />
+        <!-- JSON Web Token related packages -->
+        <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.23.0" />
+        <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.14" />
+        <PackageReference Include="Microsoft.IdentityModel.Tokens" Version="8.23.0" />
     </ItemGroup>
 
     <ItemGroup>
