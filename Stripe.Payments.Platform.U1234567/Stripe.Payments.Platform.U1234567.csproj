@@ -41,7 +41,8 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Merchants\Application\" />
+      <Folder Include="Merchants\Application\Acl\" />
+      <Folder Include="Merchants\Application\Internal\EventHandlers\" />
       <Folder Include="Merchants\Infrastructure\" />
       <Folder Include="Merchants\Interfaces\" />
     </ItemGroup>
