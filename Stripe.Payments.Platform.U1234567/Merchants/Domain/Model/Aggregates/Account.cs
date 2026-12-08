@@ -13,6 +13,10 @@ public partial class Account : AggregateRoot
     public Money TotalProcessedPayment { get; private set; } = null!;
     public DateTime? LastTransactionDate { get; private set; }
 
+    private Account ()
+    {
+        
+    }
     public Account(
         string businessName,
         TaxIdentity taxIdentity,
@@ -40,4 +44,6 @@ public partial class Account : AggregateRoot
         
         LastTransactionDate = recordeAt;
     }
+
+    
 }

@@ -1,7 +1,7 @@
 using Stripe.Payments.Platform.U1234567.Shared.Infrastructure.Persistence.EntityFrameworkCore.Configuration.Extensions;
 using Stripe.Payments.Platform.U1234567.Shared.Infrastructure.Persistence.EntityFrameworkCore.Interceptors;
 using Microsoft.EntityFrameworkCore;
-
+using Stripe.Payments.Platform.U1234567.Merchants.Infrastructure.Persistence.EntityFrameworkCore.Configuration.Extensions;
 namespace Stripe.Payments.Platform.U1234567.Shared.Infrastructure.Persistence.EntityFrameworkCore.Configuration;
 
 /// <summary>
@@ -33,12 +33,7 @@ public class AppDbContext(DbContextOptions options) : DbContext(options)
     {
         base.OnModelCreating(builder);
 
-        // Publishing Context
-
-        // Profiles Context
-
-        // IAM Context
-
+        builder.ApplyMerchantsConfiguration();
         // General Naming Convention for the database objects
         builder.UseSnakeCaseNamingConvention();
     }
