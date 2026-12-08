@@ -42,8 +42,6 @@
 
     <ItemGroup>
       <Folder Include="Merchants\Application\" />
-      <Folder Include="Merchants\Domain\Model\Queries\" />
-      <Folder Include="Merchants\Domain\Repositories\" />
       <Folder Include="Merchants\Infrastructure\" />
       <Folder Include="Merchants\Interfaces\" />
     </ItemGroup>

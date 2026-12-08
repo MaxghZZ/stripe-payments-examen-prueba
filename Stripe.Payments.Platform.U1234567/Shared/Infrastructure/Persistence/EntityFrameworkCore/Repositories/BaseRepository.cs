@@ -33,17 +33,25 @@ public class BaseRepository<TEntity> : IBaseRepository<TEntity> where TEntity : 
     }
 
     // inheritedDoc
-    public async Task<TEntity?> FindByIdAsync(int id, CancellationToken cancellationToken = default)
+    public async Task<TEntity?> FindByIdAsync(
+        long id,
+        CancellationToken cancellationToken = default)
     {
-        return await Context.Set<TEntity>().FindAsync(new object[] { id }, cancellationToken);
+        return await Context.Set<TEntity>()
+            .FindAsync(new object[] { id }, cancellationToken);
     }
 
+
     // inheritedDoc
-    public async Task<TEntity?> FindByIdAsNoTrackingAsync(int id, CancellationToken cancellationToken = default)
+    public async Task<TEntity?> FindByIdAsNoTrackingAsync(
+        long id,
+        CancellationToken cancellationToken = default)
     {
         return await Context.Set<TEntity>()
             .AsNoTracking()
-            .FirstOrDefaultAsync(e => EF.Property<int>(e, "Id") == id, cancellationToken);
+            .FirstOrDefaultAsync(
+                e => EF.Property<long>(e, "Id") == id,
+                cancellationToken);
     }
 
     // inheritedDoc
