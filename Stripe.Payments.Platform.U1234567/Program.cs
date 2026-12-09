@@ -9,6 +9,11 @@ using Stripe.Payments.Platform.U1234567.Shared.Infrastructure.Persistence.Entity
 var builder = WebApplication.CreateBuilder(args);
 
 
+
+
+
+
+
 // Configure MySQL and asynchronous data seeding.
 builder.Services.AddDbContext<AppDbContext>(options =>
 {
@@ -26,6 +31,11 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddScoped<IAccountRepository, AccountRepository>();
 builder.Services.AddScoped<IAccountQueryService, AccountQueryService>();
 
+
+
+
+
+
 // Add services to the container.
 
 builder.Services.AddControllers();
@@ -33,6 +43,24 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+
+
+
+
+
+// Apply migrations and run asynchronous seeding.
+using (var scope = app.Services.CreateScope())
+{
+    var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await context.Database.MigrateAsync();
+}
+
+
+
+
+
+
+
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
