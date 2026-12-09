@@ -26,19 +26,24 @@ public static class ModelBuilderExtensions
             
             // Ownsone configura con datos que pertenecen a la cuenta
 
-            account.OwnsOne(a => a.TaxIdentity, TaxIdentity =>
+            account.OwnsOne(a => a.TaxIdentity, taxIdentity =>
             {
-                TaxIdentity.Property(t => t.TaxId)
+                taxIdentity.WithOwner().HasForeignKey("AccountId");
+                taxIdentity.Property<long>("AccountId").HasColumnName("id");
+
+                taxIdentity.Property(t => t.TaxId)
                     .IsRequired()
                     .HasMaxLength(50);
-                
-                TaxIdentity.Property(t => t.CountryCode)
+
+                taxIdentity.Property(t => t.CountryCode)
                     .IsRequired()
                     .HasMaxLength(2);
             });
 
             account.OwnsOne(a => a.TotalProcessedPayment, money =>
             {
+                money.WithOwner().HasForeignKey("AccountId");
+                money.Property<long>("AccountId").HasColumnName("id");
                 money.Property(m => m.Amount)
                     .IsRequired()
                     .HasColumnType("decimal(18,2)"); // permite guardar imports con dos decimales
