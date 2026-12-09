@@ -1,3 +1,4 @@
+using Scalar.AspNetCore;
 using Microsoft.EntityFrameworkCore;
 using Stripe.Payments.Platform.U1234567.Merchants.Application.Internal.QueryServices;
 using Stripe.Payments.Platform.U1234567.Merchants.Application.QueryServices;
@@ -66,6 +67,7 @@ using (var scope = app.Services.CreateScope())
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.MapScalarApiReference();
 }
 
 app.UseHttpsRedirection();
